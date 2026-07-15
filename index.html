@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f2e7" />
+  <title>판교감자 v2 — 일상어를 판교어로</title>
+  <style>
+    :root {
+      --ink: #26231f;
+      --muted: #7d776e;
+      --cream: #f7f2e7;
+      --card: #fffdf7;
+      --potato: #d4a65f;
+      --potato-light: #efc983;
+      --brown: #6d4c2f;
+      --green: #2f6652;
+      --green-dark: #204b3d;
+      --mint: #dcebe2;
+      --yellow: #f7d66d;
+      --line: #e8dfd0;
+      --shadow: 0 14px 36px rgba(83, 64, 38, .10);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: #ede6da; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,.75), transparent 30%),
+        radial-gradient(circle at 86% 2%, rgba(247,214,109,.26), transparent 24%),
+        #ede6da;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      width: min(100%, 520px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(74, 57, 38, .12);
+    }
+
+    .app::before,
+    .app::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .app::before {
+      width: 220px;
+      height: 220px;
+      right: -118px;
+      top: 80px;
+      background: rgba(247, 214, 109, .18);
+    }
+    .app::after {
+      width: 180px;
+      height: 180px;
+      left: -110px;
+      bottom: 70px;
+      background: rgba(47, 102, 82, .07);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--green);
+      box-shadow: 0 8px 18px rgba(47, 102, 82, .18);
+    }
+
+    .brand-badge span {
+      width: 22px;
+      height: 26px;
+      border-radius: 48% 52% 47% 53% / 55% 45% 55% 45%;
+      background: var(--potato-light);
+      position: relative;
+      transform: rotate(-7deg);
+    }
+    .brand-badge span::before,
+    .brand-badge span::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(109,76,47,.55);
+    }
+    .brand-badge span::before { left: 5px; top: 7px; }
+    .brand-badge span::after { right: 5px; bottom: 7px; }
+
+    .brand strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: -.7px;
+    }
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,253,247,.76);
+      color: var(--brown);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 250px;
+      border-radius: 34px;
+      padding: 24px 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 100% 0, rgba(255,255,255,.56), transparent 33%),
+        linear-gradient(145deg, #e6f0e8 0%, #d8e8df 100%);
+      border: 1px solid rgba(47,102,82,.10);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      max-width: 66%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: rgba(255,255,255,.62);
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(47,102,82,.10);
+    }
+
+    .hero h1 {
+      margin: 15px 0 10px;
+      font-size: 29px;
+      line-height: 1.18;
+      letter-spacing: -1.35px;
+    }
+    .hero h1 em {
+      color: var(--green);
+      font-style: normal;
+    }
+    .hero p {
+      margin: 0;
+      color: #69675f;
+      font-size: 13px;
+      line-height: 1.6;
+      letter-spacing: -.2px;
+    }
+
+    .speech {
+      position: absolute;
+      right: 18px;
+      top: 20px;
+      z-index: 4;
+      max-width: 150px;
+      padding: 11px 13px;
+      border-radius: 17px 17px 6px 17px;
+      background: #fffdf7;
+      color: var(--brown);
+      font-size: 11px;
+      font-weight: 850;
+      line-height: 1.45;
+      box-shadow: 0 8px 18px rgba(86,64,35,.09);
+      transform: rotate(2deg);
+    }
+
+    .mascot {
+      position: absolute;
+      right: -1px;
+      bottom: -4px;
+      width: 190px;
+      height: 210px;
+      z-index: 2;
+    }
+
+    .desk {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 205px;
+      height: 40px;
+      border-radius: 18px 0 0 0;
+      background: #ab7d4b;
+      opacity: .92;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+    .card-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .counter {
+      color: #a1998e;
+      font-size: 10px;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .input-wrap { position: relative; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      outline: none;
+      padding: 16px 16px 46px;
+      border-radius: 21px;
+      border: 1px solid #e6ddd0;
+      background: #fbf8f1;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.65;
+      letter-spacing: -.2px;
+      transition: .18s ease;
+    }
+    textarea:focus {
+      border-color: #8eb4a2;
+      background: #fffefa;
+      box-shadow: 0 0 0 4px rgba(47,102,82,.08);
+    }
+    textarea::placeholder { color: #aaa298; }
+
+    .input-tools {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tiny-btn {
+      border: 0;
+      background: transparent;
+      color: #898177;
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tiny-btn:hover { background: #f0ebe2; }
+
+    .examples {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 11px 1px 2px;
+      scrollbar-width: none;
+    }
+    .examples::-webkit-scrollbar { display: none; }
+    .example {
+      flex: none;
+      border: 1px solid #e6ddd0;
+      background: #fffefa;
+      color: #665f55;
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .generate-btn {
+      width: 100%;
+      margin-top: 13px;
+      border: 0;
+      border-radius: 19px;
+      padding: 17px 18px;
+      background: linear-gradient(135deg, var(--green), #39785f);
+      color: white;
+      font-size: 15px;
+      font-weight: 950;
+      letter-spacing: -.35px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(47,102,82,.22);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .generate-btn:active {
+      transform: scale(.986);
+      box-shadow: 0 7px 15px rgba(47,102,82,.20);
+    }
+
+    .hint {
+      margin-top: 9px;
+      text-align: center;
+      color: #948d83;
+      font-size: 10px;
+    }
+
+    .result-card {
+      display: none;
+      padding: 0;
+      overflow: hidden;
+    }
+    .result-card.show {
+      display: block;
+      animation: rise .28s ease both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      background: #f0e3bf;
+      border-bottom: 1px solid #e2d3ad;
+    }
+    .result-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #634925;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .result-label .mini-potato {
+      width: 23px;
+      height: 26px;
+      border-radius: 47% 53% 49% 51% / 57% 44% 56% 43%;
+      background: var(--potato);
+      transform: rotate(-8deg);
+      box-shadow: inset -3px -3px 0 rgba(109,76,47,.08);
+    }
+    .level-pill {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      color: #795a31;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .result-body { padding: 18px; }
+    .result-text {
+      min-height: 72px;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-size: 15px;
+      line-height: 1.82;
+      letter-spacing: -.2px;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 17px;
+    }
+    .action-btn {
+      border: 1px solid #e4dccf;
+      border-radius: 14px;
+      padding: 12px 7px;
+      background: #fffefa;
+      color: #655e55;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .action-btn.primary {
+      border-color: #bdd3c6;
+      background: #e9f2ed;
+      color: var(--green-dark);
+    }
+
+    .tune-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tune-btn {
+      border: 1px dashed #d8cdbb;
+      border-radius: 14px;
+      padding: 10px 8px;
+      background: #fbf8f1;
+      color: #766d62;
+      font-size: 10px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .word-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 15px;
+      margin-top: 15px;
+      border-top: 1px solid #ece4d9;
+    }
+    .word-tag {
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 9px;
+      background: #f3eee5;
+      color: #6f665b;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 2;
+      padding: 16px 6px 2px;
+      text-align: center;
+      color: #948d82;
+      font-size: 9px;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 100;
+      transform: translate(-50%, 14px);
+      padding: 11px 15px;
+      border-radius: 999px;
+      background: rgba(40, 36, 31, .93);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      white-space: nowrap;
+      box-shadow: 0 9px 25px rgba(0,0,0,.18);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(41, 34, 25, .38);
+      backdrop-filter: blur(3px);
+    }
+    .modal.show { display: flex; }
+    .sheet {
+      width: min(100%, 520px);
+      padding: 14px 20px calc(26px + env(safe-area-inset-bottom));
+      border-radius: 28px 28px 0 0;
+      background: #fffdf7;
+      animation: sheetUp .24s ease both;
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .handle { width: 42px; height: 4px; border-radius: 999px; background: #ded5c8; margin: 0 auto 18px; }
+    .sheet h2 { margin: 0 0 9px; font-size: 19px; letter-spacing: -.6px; }
+    .sheet p { margin: 0; color: #756e64; font-size: 12px; line-height: 1.65; }
+    .sheet-list { margin-top: 14px; display: grid; gap: 8px; }
+    .sheet-item { padding: 12px 13px; border-radius: 15px; background: #f7f2e9; font-size: 11px; line-height: 1.5; color: #625b52; }
+    .sheet-item b { color: var(--green-dark); }
+    .close-btn { width: 100%; margin-top: 14px; border: 0; border-radius: 15px; padding: 14px; background: var(--green); color: #fff; font-weight: 900; cursor: pointer; }
+
+    @media (max-width: 380px) {
+      .hero { min-height: 235px; }
+      .hero-copy { max-width: 70%; }
+      .hero h1 { font-size: 25px; }
+      .hero p { font-size: 11px; }
+      .mascot { width: 170px; height: 190px; }
+      .speech { right: 10px; top: 15px; font-size: 9px; max-width: 130px; }
+      .result-actions { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 521px) {
+      body { padding: 22px 0; }
+      .app { min-height: calc(100vh - 44px); border-radius: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge"><span></span></div>
+        <div>
+          <strong>판교감자</strong>
+          <small>OFFICE LANGUAGE MAKER</small>
+        </div>
+      </div>
+      <button class="ghost-btn" id="guideBtn">사용법</button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">출근 3년 차 감자</div>
+        <h1>평범한 말을<br><em>일 잘해 보이게</em></h1>
+        <p>원문의 뜻은 그대로 두고,<br>단어와 화법만 판교식으로 얹습니다.</p>
+      </div>
+      <div class="speech">“오늘 저녁 메뉴는<br>소고기로 얼라인할까요?”</div>
+
+      <svg class="mascot" viewBox="0 0 220 240" aria-label="노트북으로 일하는 판교 감자 캐릭터">
+        <ellipse cx="127" cy="219" rx="75" ry="13" fill="rgba(77,57,35,.13)"/>
+        <path d="M73 89C68 55 89 25 122 22c38-4 64 26 65 69 1 43-15 83-57 92-41 8-52-29-57-94Z" fill="#d4a65f"/>
+        <path d="M93 43c13-14 35-19 52-12" fill="none" stroke="#efc983" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+        <circle cx="105" cy="82" r="4.4" fill="#413327"/>
+        <circle cx="151" cy="82" r="4.4" fill="#413327"/>
+        <path d="M116 102c9 7 18 7 27-1" fill="none" stroke="#6d4c2f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="88" cy="112" r="4" fill="#aa7b45" opacity=".55"/>
+        <circle cx="165" cy="58" r="3" fill="#aa7b45" opacity=".55"/>
+        <circle cx="132" cy="45" r="3" fill="#aa7b45" opacity=".45"/>
+        <path d="M91 78c4-6 13-8 21-3M143 74c8-3 16 0 19 6" fill="none" stroke="#6d4c2f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M88 66h31a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7H93a7 7 0 0 1-7-7V73a7 7 0 0 1 7-7Zm46 0h31a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7h-26a7 7 0 0 1-7-7V73a7 7 0 0 1 7-7Z" fill="none" stroke="#33493f" stroke-width="4"/>
+        <path d="M126 77h7" stroke="#33493f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 130c8 13 22 22 42 25" fill="none" stroke="#f7f2e7" stroke-width="10" stroke-linecap="round"/>
+        <path d="M106 127c-8 19-7 39 4 56" fill="none" stroke="#2f6652" stroke-width="18" stroke-linecap="round"/>
+        <path d="M148 130c6 17 5 35-4 52" fill="none" stroke="#2f6652" stroke-width="18" stroke-linecap="round"/>
+        <path d="M126 121l7 14-9 16-9-16 11-14Z" fill="#f3c55b"/>
+        <rect x="120" y="122" width="13" height="5" rx="2.5" fill="#7d6242"/>
+        <path d="M75 168h104l18 51H91l-16-51Z" fill="#53645d"/>
+        <path d="M81 174h92l12 37H94l-13-37Z" fill="#6f8179"/>
+        <circle cx="138" cy="191" r="8" fill="#dcebe2" opacity=".92"/>
+        <path d="M93 218h112" stroke="#38473f" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="desk"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">오늘의 일상어</div>
+          <div class="card-sub">메신저에 쓰듯 입력하면 바로 바꿔드립니다.</div>
+        </div>
+        <div class="counter"><span id="charCount">0</span>/500</div>
+      </div>
+
+      <div class="input-wrap">
+        <textarea id="sourceText" maxlength="500" placeholder="예: 오늘 저녁에 업무 끝내고 소고기 먹을까?"></textarea>
+        <div class="input-tools">
+          <button class="tiny-btn" id="pasteBtn">붙여넣기</button>
+          <button class="tiny-btn" id="clearBtn">전체 삭제</button>
+        </div>
+      </div>
+
+      <div class="examples" aria-label="예시 문장">
+        <button class="example" data-example="오늘 저녁에 업무 끝내고 소고기 먹을까?">저녁 약속</button>
+        <button class="example" data-example="주말에 영화 보러 갈래?">주말 계획</button>
+        <button class="example" data-example="오늘 너무 피곤해서 그냥 쉬고 싶어.">컨디션</button>
+        <button class="example" data-example="자료 정리해서 보내주세요.">업무 요청</button>
+        <button class="example" data-example="주말에 엄마랑 장보기 가야 해. 그리고 청소도 좀 하자.">집안일</button>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">감자에게 판교어 맡기기</button>
+      <div class="hint">원문 문장은 살리고 단어만 치환한 뒤, 서론·헤지·마무리 화법을 레벨에 맞게 얹습니다.</div>
+    </section>
+
+    <section class="card result-card" id="resultCard">
+      <div class="result-head">
+        <div class="result-label"><span class="mini-potato"></span>감자가 말하듯 바꾼 판교어</div>
+        <div class="level-pill" id="levelPill">리드급 판교</div>
+      </div>
+      <div class="result-body">
+        <div class="result-text" id="resultText"></div>
+
+        <div class="result-actions">
+          <button class="action-btn primary" id="copyBtn">결과 복사</button>
+          <button class="action-btn" id="rerollBtn">다른 표현</button>
+          <button class="action-btn" id="plainBtn">원문 복사</button>
+        </div>
+
+        <div class="tune-row">
+          <button class="tune-btn" id="easierBtn">← 조금 쉽게</button>
+          <button class="tune-btn" id="harderBtn">더 판교스럽게 →</button>
+        </div>
+
+        <div class="word-tags" id="wordTags"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      입력 내용은 외부 서버로 전송되지 않으며, 이 HTML 파일 안의 문장 규칙으로 변환됩니다.<br>
+      특정 캐릭터를 복제하지 않은 오리지널 감자 직장인 콘셉트입니다.
+    </div>
+  </main>
+
+  <div class="toast" id="toast">복사했습니다</div>
+
+  <div class="modal" id="guideModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="handle"></div>
+      <h2 id="guideTitle">판교감자 사용법</h2>
+      <p>문장을 입력하고 변환 버튼을 누르세요. 원문을 새로 쓰지 않고, 원문 안의 단어만 판교어로 바꾼 뒤 판교식 화법을 앞뒤로 붙입니다. 반말로 쓰면 반말로, 존댓말로 쓰면 존댓말로 나옵니다.</p>
+      <div class="sheet-list">
+        <div class="sheet-item"><b>원문 보존</b> — 문장 구조와 핵심은 그대로 두고 단어만 갈아끼웁니다.</div>
+        <div class="sheet-item"><b>조금 쉽게</b> — 치환 단어 수를 줄이고 서론·마무리 화법을 뺍니다.</div>
+        <div class="sheet-item"><b>더 판교스럽게</b> — 서론, 컨피던스 헤지, 부연, 임원 보고용 마무리가 차례로 붙습니다.</div>
+        <div class="sheet-item"><b>다른 표현</b> — 같은 레벨에서 단어와 화법 조합만 다시 뽑습니다.</div>
+      </div>
+      <button class="close-btn" id="closeGuide">확인</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const sourceText = $('#sourceText');
+      const resultText = $('#resultText');
+      const resultCard = $('#resultCard');
+      const wordTags = $('#wordTags');
+      const toast = $('#toast');
+
+      let currentLevel = 4;
+      let rerollSeed = 0;
+      let currentResult = '';
+      let currentPlain = '';
+
+      const levelNames = {
+        1: '거의 사람말',
+        2: '라이트 판교',
+        3: '적당히 판교',
+        4: '리드급 판교',
+        5: '임원 보고급'
+      };
+
+      const glossary = {
+        '얼라인': '관계자 간 방향과 인식을 맞추는 것',
+        '아젠다': '논의해야 할 핵심 주제',
+        '액션 아이템': '다음에 실제로 해야 하는 일',
+        '딜리버러블': '완성해서 전달해야 하는 결과물',
+        '타임라인': '전체 일정과 마감 흐름',
+        '디펜던시': '다른 일이나 조건에 대한 의존 관계',
+        '블로커': '진행을 막는 장애 요인',
+        '오너십': '일에 대한 책임과 주도권',
+        '리소스': '사람·시간·예산 등 투입 자원',
+        '스코프': '일의 범위',
+        '컨센서스': '관계자 간 합의',
+        '임팩트': '성과에 미치는 영향',
+        '싱크': '짧게 상황과 방향을 맞추는 대화',
+        '리비짓': '지난 안건을 다시 검토하는 것',
+        '퀵윈': '짧은 기간에 만들 수 있는 가시적 성과',
+        '팔로업': '후속 확인 또는 조치',
+        '커밋': '확정적으로 약속하는 것',
+        '컨펌': '확인하고 확정해주는 것',
+        '핑': '짧게 연락해서 확인하는 것',
+        '인풋': '의견이나 참고 정보',
+        '아웃풋': '실제로 나온 결과물',
+        '캐파': '감당할 수 있는 용량이나 여력',
+        '드라이브': '주도해서 밀고 나가는 것',
+        '킥오프': '시작',
+        '백로그': '처리하지 못하고 쌓인 일',
+        '디스코프': '범위나 할 일에서 제외하는 것',
+        '조인': '함께 참여하는 것',
+        '클로징': '남은 일을 마무리하는 것',
+        '컨텍스트': '배경 상황과 맥락',
+        '리스크': '문제가 생길 가능성',
+        '텐션': '긴장감이나 부담이 걸린 상태',
+        '그레이존': '판단이 애매한 영역',
+        '러프하게': '대충, 초안 수준으로',
+        '에자일하게': '빠르게 치고 나가는 방식으로',
+        '니즈': '원하는 바',
+        '옵션': '선택지',
+        '컨디션': '상태',
+        '에너지 레벨': '기운',
+        '리프레시': '기분 전환',
+        '리커버리': '쉬면서 회복하는 것',
+        '웨더 컨디션': '현재 날씨 상태',
+        '홈 오퍼레이션': '집안일과 생활 관리',
+        '인테이크': '먹거나 마시는 것',
+        '스테이크홀더': '이해관계가 걸린 사람',
+        '오프사이트': '평소 자리를 벗어나서 하는 일정',
+        '리드타임': '요청부터 실제로 나오기까지 걸리는 시간',
+        '버퍼': '여유분으로 잡아두는 시간',
+        '리텐션': '계속 붙잡아두는 힘',
+        '인게이지먼트': '몰입도',
+        '뇌피셜': '근거 없이 개인 추측으로 하는 말',
+        '컨피던스': '확신 정도',
+        'AS-IS': '현재 상태',
+        'TO-BE': '목표 상태',
+        'P0': '최우선 순위'
+      };
+
+      // 원문의 뜻은 그대로 두고 단어만 판교어로 갈아끼우는 사전.
+      // lv = 이 표현이 등장하기 시작하는 판교 레벨. x = 오탐 방지용 정규식(선택).
+      const lexicon = [
+        // 일정·시간
+        { p: '일정', to: ['타임라인'], lv: 1 },
+        { p: '계획', to: ['플랜', '로드맵'], lv: 1 },
+        { p: '문제', to: ['이슈'], lv: 1 },
+        { p: '회사', to: ['오피스'], lv: 1 },
+        { p: '미루자', to: ['리스케줄하자'], lv: 1 },
+        { p: '미룰까', to: ['리스케줄할까'], lv: 1 },
+        { p: '대충', to: ['러프하게'], lv: 1 },
+        { p: '집안일', to: ['홈 오퍼레이션'], lv: 1 },
+        { p: '날씨', to: ['웨더 컨디션'], lv: 1 },
+        { p: '이유', to: ['백그라운드'], lv: 3 },
+        { p: '나중에', to: ['백로그로 넘겨서', '넥스트 사이클에'], lv: 3 },
+        { p: '다음에', to: ['넥스트 타임에'], lv: 3 },
+        { p: '지금', to: ['현 타이밍에'], lv: 3 },
+        { p: '요즘', to: ['최근 사이클 기준으로'], lv: 4, x: '요즘(?!\\s*(?:유행|트렌드|핫|인기))' },
+        { p: '유행하는', to: ['트렌드 타는'], lv: 2 },
+        { p: '유행', to: ['트렌드'], lv: 2 },
+        { p: '생각보다', to: ['익스펙테이션 대비'], lv: 3 },
+        { p: '기대보다', to: ['익스펙테이션 대비'], lv: 3 },
+        { p: '재미가 없', to: ['리텐션이 안 나오'], lv: 3 },
+        { p: '재미없', to: ['리텐션이 안 나오'], lv: 3 },
+        { p: '재미있어', to: ['인게이지먼트가 좋아'], lv: 3 },
+        { p: '재미있는', to: ['인게이지먼트 높은'], lv: 3 },
+        { p: '별로야', to: ['만족도가 낮아'], lv: 3 },
+        { p: '정주행', to: ['풀 세션 시청'], lv: 4 },
+        { p: '추천해주세요', to: ['레코멘드 부탁드릴게요'], lv: 3 },
+        { p: '추천해줘', to: ['레코멘드 좀 줘'], lv: 3 },
+        { p: '추천', to: ['레코멘드'], lv: 3 },
+        { p: '시간', to: ['타임 슬롯'], lv: 3 },
+        { p: '주말', to: ['위켄드'], lv: 2 },
+        { p: '오늘 저녁', to: ['오늘 디너 슬롯'], lv: 2 },
+        { p: '저녁', to: ['디너 세션', '디너 슬롯'], lv: 2 },
+        { p: '점심', to: ['런치 세션', '런치 슬롯'], lv: 2 },
+        { p: '아침', to: ['모닝 세션'], lv: 3 },
+        { p: '야식', to: ['레이트 나이트 인테이크'], lv: 3 },
+        { p: '퇴근하고', to: ['업무 클로징하고'], lv: 2 },
+        { p: '퇴근 후', to: ['업무 클로징 후'], lv: 2 },
+        { p: '출발', to: ['킥오프'], lv: 3 },
+        { p: '늦을 것 같아', to: ['딜레이 리스크가 있어'], lv: 2 },
+        { p: '늦어서', to: ['딜레이돼서'], lv: 2 },
+        { p: '늦었어', to: ['딜레이됐어'], lv: 2 },
+        { p: '취소', to: ['드랍'], lv: 3 },
+        { p: '약속', to: ['어포인트먼트'], lv: 3 },
+
+        // 식사
+        { p: '배고파서', to: ['에너지 레벨이 크리티컬해서', '칼로리 리소스가 바닥이라'], lv: 2 },
+        { p: '배고파', to: ['에너지 레벨이 크리티컬해', '칼로리 리소스가 바닥이야'], lv: 2 },
+        { p: '목말라', to: ['수분 리소스가 부족해'], lv: 3 },
+        { p: '먹고 싶어', to: ['인테이크 니즈가 올라왔어'], lv: 3 },
+        { p: '먹을까요', to: ['인테이크할까요', '먹는 걸로 얼라인할까요'], lv: 3 },
+        { p: '먹을까', to: ['인테이크할까', '먹는 걸로 얼라인할까'], lv: 3 },
+        { p: '먹을래', to: ['인테이크할래'], lv: 3 },
+        { p: '먹자', to: ['인테이크하자', '푸드 세션 가자'], lv: 3 },
+        { p: '먹었어', to: ['인테이크 완료했어'], lv: 3 },
+        { p: '맛있어', to: ['만족도가 하이해'], lv: 3 },
+        { p: '맛있는', to: ['만족도 높은'], lv: 3 },
+        { p: '맛없어', to: ['퀄리티 이슈가 있어'], lv: 3 },
+        { p: '소고기', to: ['레드미트', '프리미엄 레드미트'], lv: 3 },
+        { p: '삼겹살', to: ['포크벨리'], lv: 3 },
+        { p: '돼지고기', to: ['포크'], lv: 3 },
+        { p: '떡볶이', to: ['스파이시 라이스케이크'], lv: 4 },
+        { p: '국밥', to: ['수프 앤 라이스'], lv: 4 },
+        { p: '라면', to: ['인스턴트 누들'], lv: 3 },
+        { p: '커피', to: ['카페인 리소스'], lv: 2 },
+        { p: '맥주', to: ['비어'], lv: 3 },
+        { p: '술', to: ['알코올 인테이크'], lv: 3, x: '(?<![가-힣])술(?![가-힣])' },
+        { p: '밥', to: ['식사 세션', '끼니 세션'], lv: 2, x: '(?<![가-힣])밥(?![가-힣])' },
+
+        // 여가
+        { p: '영화', to: ['무비 콘텐츠'], lv: 3 },
+        { p: '드라마', to: ['시리즈 콘텐츠'], lv: 3 },
+        { p: '게임', to: ['게이밍 세션'], lv: 3 },
+        { p: '운동', to: ['피지컬 트레이닝'], lv: 3 },
+        { p: '헬스', to: ['웨이트 세션'], lv: 3 },
+        { p: '산책', to: ['워킹 리프레시'], lv: 3 },
+        { p: '등산', to: ['하이킹 세션'], lv: 2 },
+        { p: '여행', to: ['오프사이트'], lv: 3 },
+        { p: '놀자', to: ['리프레시 세션 하자'], lv: 3 },
+        { p: '심심해', to: ['리프레시 니즈가 있어'], lv: 3 },
+        { p: '쉬고 싶어', to: ['리커버리가 필요해'], lv: 2 },
+        { p: '쉬자', to: ['리커버리 타임 가지자'], lv: 2 },
+        { p: '재밌어', to: ['인게이지먼트가 높아'], lv: 4 },
+
+        // 컨디션·감정
+        { p: '피곤해서', to: ['에너지 레벨이 바닥이라', '번아웃 시그널이 와서'], lv: 2 },
+        { p: '피곤해', to: ['에너지 레벨이 바닥이야', '번아웃 시그널이 와'], lv: 2 },
+        { p: '졸려서', to: ['집중 리소스가 떨어져서'], lv: 2 },
+        { p: '졸려', to: ['집중 리소스가 떨어졌어'], lv: 2 },
+        { p: '힘들어서', to: ['로드가 과해서'], lv: 2 },
+        { p: '힘들어', to: ['로드가 과해'], lv: 2 },
+        { p: '짜증나', to: ['감정 리소스가 소진됐어'], lv: 3 },
+        { p: '화나', to: ['감정 텐션이 올라와'], lv: 3 },
+        { p: '우울해', to: ['멘탈 컨디션이 다운됐어'], lv: 3 },
+        { p: '걱정돼', to: ['리스크가 좀 보여'], lv: 3 },
+        { p: '긴장돼', to: ['텐션이 좀 있어'], lv: 3 },
+        { p: '행복해', to: ['만족도가 하이해'], lv: 3 },
+        { p: '아파서', to: ['피지컬 컨디션에 이슈가 있어서'], lv: 3 },
+        { p: '아파', to: ['피지컬 컨디션에 이슈가 있어'], lv: 3 },
+        { p: '바빠서', to: ['캐파가 풀이라'], lv: 3 },
+        { p: '바빠', to: ['캐파가 풀이야'], lv: 3 },
+        { p: '애매해', to: ['그레이존이야'], lv: 4 },
+        { p: '급해', to: ['P0이야'], lv: 4 },
+        { p: '중요해', to: ['프라이오리티가 높아'], lv: 3 },
+
+        // 이동
+        { p: '집에', to: ['홈베이스로'], lv: 3 },
+        { p: '집', to: ['홈베이스'], lv: 3, x: '(?<![가-힣])집(?![가-힣])' },
+        { p: '가고 싶어', to: ['무브 니즈가 있어'], lv: 3 },
+        { p: '갈까', to: ['무브할까'], lv: 3 },
+        { p: '가자', to: ['무브하자'], lv: 3 },
+        { p: '동선', to: ['이동 플로우'], lv: 3 },
+
+        // 쇼핑
+        { p: '사고 싶어', to: ['구매 니즈가 올라왔어'], lv: 2 },
+        { p: '살까', to: ['구매 의사결정할까'], lv: 3 },
+        { p: '비싸', to: ['프라이스 텐션이 있어'], lv: 3 },
+        { p: '가격', to: ['프라이싱'], lv: 3 },
+        { p: '선물', to: ['기프팅 아이템'], lv: 3 },
+        { p: '돈', to: ['버짓'], lv: 3, x: '(?<![가-힣])돈(?![가-힣])' },
+        { p: '옷', to: ['패션 아이템'], lv: 3, x: '(?<![가-힣])옷(?![가-힣])' },
+
+        // 집안일
+        { p: '청소', to: ['정리 스프린트', '클리닝 오퍼레이션'], lv: 3 },
+        { p: '빨래', to: ['런드리 사이클'], lv: 3 },
+        { p: '설거지', to: ['디시 클로징'], lv: 4 },
+        { p: '장보기', to: ['그로서리 소싱'], lv: 4 },
+        { p: '쓰레기', to: ['폐기물'], lv: 3 },
+        { p: '요리', to: ['쿠킹 오퍼레이션'], lv: 3 },
+
+        // 관계·커뮤니케이션
+        { p: '만나자', to: ['오프라인 싱크하자'], lv: 3 },
+        { p: '만날까', to: ['오프라인 싱크할까'], lv: 3 },
+        { p: '얘기하자', to: ['싱크 잡자'], lv: 3 },
+        { p: '이야기하자', to: ['싱크 잡자'], lv: 3 },
+        { p: '연락할게', to: ['핑 줄게'], lv: 3 },
+        { p: '물어볼게', to: ['핑 드릴게'], lv: 4 },
+        { p: '같이', to: ['조인해서'], lv: 3 },
+        { p: '가족', to: ['패밀리 스테이크홀더'], lv: 4 },
+        { p: '엄마', to: ['마더 스테이크홀더'], lv: 4 },
+        { p: '아빠', to: ['파더 스테이크홀더'], lv: 4 },
+        { p: '친구', to: ['지인 스테이크홀더'], lv: 4 },
+
+        // 요청·응답
+        { p: '확인해주세요', to: ['체크해서 컨펌 부탁드릴게요'], lv: 2 },
+        { p: '확인해줘', to: ['체크해서 컨펌 줘'], lv: 2 },
+        { p: '확인할게', to: ['체크해서 컨펌 줄게'], lv: 2 },
+        { p: '알려주세요', to: ['인풋 부탁드릴게요'], lv: 2 },
+        { p: '알려줘', to: ['인풋 좀 줘'], lv: 2 },
+        { p: '보내주세요', to: ['공유 부탁드릴게요'], lv: 1 },
+        { p: '보내줘', to: ['공유해줘'], lv: 1 },
+        { p: '말해줘', to: ['공유해줘'], lv: 2 },
+        { p: '해주세요', to: ['처리 부탁드릴게요'], lv: 1 },
+        { p: '해줘', to: ['처리 부탁해'], lv: 1 },
+        { p: '알겠습니다', to: ['컨펌드립니다'], lv: 3 },
+        { p: '알겠어', to: ['오케이, 컨펌'], lv: 3 },
+        { p: '생각해볼게', to: ['검토해보고 리비짓할게'], lv: 3 },
+        { p: '정하자', to: ['얼라인하자'], lv: 2 },
+        { p: '정할까', to: ['얼라인할까'], lv: 2 },
+        { p: '결정하자', to: ['의사결정하자'], lv: 2 },
+        { p: '고마워', to: ['덕분에 블로커 해소됐어, 고마워'], lv: 3 },
+        { p: '미안해', to: ['이 부분 내 미스야, 미안해'], lv: 3 },
+        { p: '잘했어', to: ['아웃풋 퀄리티 좋다'], lv: 3 },
+        { p: '축하해', to: ['임팩트 축하해'], lv: 4 },
+        { p: '어려울 것 같아', to: ['커밋이 어려울 것 같아'], lv: 3 },
+        { p: '못 가', to: ['조인이 어려워'], lv: 3 },
+        { p: '안 돼', to: ['캐파 초과라 어려워'], lv: 3 },
+        { p: '괜찮아?', to: ['이슈 없어?'], lv: 3 },
+
+        // 부사
+        { p: '그냥', to: ['저스트'], lv: 3 },
+        { p: '빨리', to: ['에자일하게', '패스트하게'], lv: 3 },
+        { p: '천천히', to: ['버퍼 두고'], lv: 3 },
+        { p: '진짜', to: ['리얼로'], lv: 3 },
+        { p: '완전', to: ['풀로'], lv: 3 },
+        { p: '많이', to: ['볼륨 있게'], lv: 4 },
+        { p: '조금', to: ['마이너하게'], lv: 4 },
+
+        // 날씨
+        { p: '비 온대', to: ['우천 예보가 잡혀 있대'], lv: 2 },
+        { p: '비가 온대', to: ['우천 예보가 잡혀 있대'], lv: 2 },
+        { p: '비가 와', to: ['우천 리스크가 있어'], lv: 2 },
+        { p: '비 와', to: ['우천 리스크가 있어'], lv: 2 },
+        { p: '더워', to: ['고온 이슈가 있어'], lv: 3 },
+        { p: '추워', to: ['저온 이슈가 있어'], lv: 3 },
+        { p: '미세먼지', to: ['대기질 리스크'], lv: 3 }
+      ];
+
+      // 판교어의 절반은 단어가 아니라 화법이다. 원문 앞뒤로 얹는 레이어.
+      // 판교어의 절반은 단어가 아니라 화법이다. 원문 앞뒤로 얹는 레이어.
+      // 길이보다 밀도. 한 마디씩 짧게.
+      const openers = {
+        casual: ['결론부터 말하면,', '컨텍스트만 붙이면,', '이거 좀 찾아봤는데,', '러프하게 던지면,', '가볍게 제안하면,'],
+        polite: ['결론부터 말씀드리면,', '컨텍스트만 공유드리면,', '이건 제 개인 의견인데요,', '러프하게 정리하면,', '가볍게 제안드리면,']
+      };
+
+      const hedges = {
+        casual: ['컨피던스 70%인데', '확정 아니고 초안인데', '뇌피셜 섞였는데'],
+        polite: ['컨피던스 70%인데요', '확정 아니고 초안인데요', '뇌피셜 좀 섞였는데요']
+      };
+
+      // [반말, 존댓말]
+      const details = {
+        food: ['웨이팅 변수까지 보고 픽하자.', '웨이팅 변수까지 보고 픽하시죠.'],
+        leisure: ['시간대랑 동선까지 같이 보자.', '시간대랑 동선까지 같이 보시죠.'],
+        content: ['리텐션 보고 계속 볼지 정하자.', '리텐션 보고 계속 볼지 정하시죠.'],
+        mobility: ['버퍼 타임까지 잡아두자.', '버퍼 타임까지 잡아두시죠.'],
+        shopping: ['기회비용까지 같이 보자.', '기회비용까지 같이 보시죠.'],
+        condition: ['우선순위 낮은 건 디스코프하자.', '우선순위 낮은 건 디스코프하시죠.'],
+        weather: ['대응 아이템은 미리 챙기자.', '대응 아이템은 미리 챙기시죠.'],
+        social: ['종료 시간까지 같이 잡자.', '종료 시간까지 같이 잡으시죠.'],
+        home: ['반복되는 건 루틴화하자.', '반복되는 건 루틴화하시죠.'],
+        work: ['디펜던시는 따로 체크하자.', '디펜던시는 따로 체크하시죠.'],
+        general: ['선행 조건까지 같이 보자.', '선행 조건까지 같이 보시죠.']
+      };
+
+      const execs = {
+        food: ['결제 오너십까지 엔드투엔드로 클로징하자.', '결제 오너십까지 엔드투엔드로 클로징하시죠.'],
+        leisure: ['단발 말고 리커버리 루틴으로 설계하자.', '단발 말고 리커버리 루틴으로 설계하시죠.'],
+        content: ['시청 리소스 대비 만족도로 큐레이션하자.', '시청 리소스 대비 만족도로 큐레이션하시죠.'],
+        mobility: ['이동 경험 전체를 엔드투엔드로 보자.', '이동 경험 전체를 엔드투엔드로 보시죠.'],
+        shopping: ['단기 만족도 말고 총소유비용으로 결론 내자.', '단기 만족도 말고 총소유비용으로 결론 내시죠.'],
+        condition: ['컨디션 매니지먼트 체계 자체를 리비짓하자.', '컨디션 매니지먼트 체계 자체를 리비짓하시죠.'],
+        weather: ['기상 리스크까지 넣고 플랜 재정렬하자.', '기상 리스크까지 넣고 플랜 재정렬하시죠.'],
+        social: ['일회성 말고 정기 터치포인트로 설계하자.', '일회성 말고 정기 터치포인트로 설계하시죠.'],
+        home: ['가사 오퍼레이션 자체를 자동화 관점에서 보자.', '가사 오퍼레이션 자체를 자동화 관점에서 보시죠.'],
+        work: ['AS-IS 보완 말고 TO-BE 관점에서 다시 잡자.', 'AS-IS 보완 말고 TO-BE 관점에서 다시 잡으시죠.'],
+        general: ['단기 만족도랑 중장기 임팩트는 분리해서 보자.', '단기 만족도랑 중장기 임팩트는 분리해서 보시죠.']
+      };
+
+      const closers = {
+        proposal: [
+          ['오케이면 바로 드라이브하자.', '오케이면 바로 드라이브하시죠.'],
+          ['이 부분만 얼라인되면 진행할게.', '이 부분만 얼라인되면 바로 진행하겠습니다.'],
+          ['다른 옵션 있으면 편하게 던져줘.', '다른 옵션 있으면 편하게 주세요.']
+        ],
+        question: [
+          ['인풋 주면 바로 반영할게.', '인풋 주시면 바로 반영하겠습니다.'],
+          ['너 쪽 컨디션 기준으로 코멘트 줘.', '편하신 기준으로 코멘트 부탁드릴게요.']
+        ],
+        request: [
+          ['리소스 안 되면 편하게 말해줘.', '리소스 안 되시면 편하게 말씀 주세요.'],
+          ['우선순위만 알려주면 조정할게.', '우선순위만 알려주시면 조정하겠습니다.']
+        ],
+        commit: [
+          ['확인되는 대로 바로 팔로업할게.', '확인되는 대로 바로 팔로업드릴게요.'],
+          ['이 건 오너십은 내가 가져갈게.', '이 건 오너십은 제가 가져가겠습니다.']
+        ],
+        decline: [
+          ['다음 타이밍에 다시 리비짓하자.', '다음 타이밍에 다시 리비짓하면 좋겠습니다.'],
+          ['이번 사이클에서는 디스코프할게.', '이번 사이클에서는 디스코프하겠습니다.']
+        ],
+        need: [
+          ['여기부터 풀려야 다음이 열려.', '여기부터 풀려야 다음 플로우가 열립니다.'],
+          ['이건 오늘 안에 클로징하자.', '이건 오늘 안에 클로징하면 좋겠습니다.']
+        ],
+        desire: [
+          ['이건 강제 아니고 그냥 내 니즈 공유야.', '강제 아니고 제 니즈만 공유드리는 거예요.'],
+          ['반영 여부는 네가 결정하면 돼.', '반영 여부는 편하게 결정해주세요.']
+        ],
+        apology: [
+          ['같은 이슈 안 나게 보완할게.', '같은 이슈 반복 안 되게 보완하겠습니다.'],
+          ['리커버리 플랜은 내가 가져갈게.', '리커버리 플랜은 제가 가져가겠습니다.']
+        ],
+        thanks: [
+          ['다음에 내가 리소스 보탤게.', '다음엔 제가 리소스 보태겠습니다.'],
+          ['이번 임팩트는 네 지분이 커.', '이번 임팩트는 그쪽 지분이 큽니다.']
+        ],
+        praise: [
+          ['이 퀄리티면 별도 리비짓 없이 가도 돼.', '이 퀄리티면 별도 리비짓 없이 가도 될 것 같아요.'],
+          ['다음 사이클에도 이 톤으로 가자.', '다음 사이클에도 이 톤으로 가면 좋겠습니다.']
+        ],
+        statement: [
+          ['다른 관점 있으면 편하게 코멘트 줘.', '다른 관점 있으면 편하게 코멘트 주세요.'],
+          ['일단 러프하게 던져본다.', '일단 러프하게 공유드립니다.'],
+          ['내가 놓친 디펜던시 있으면 알려줘.', '제가 놓친 디펜던시 있으면 알려주세요.']
+        ]
+      };
+
+      // 같은 의도라도 주제가 다르면 마무리도 달라야 한다. 없으면 closers[intent]로 폴백.
+      const domainClosers = {
+        content: {
+          question: [
+            ['너는 어떻게 봤는지 인풋 좀 줘.', '어떻게 보셨는지 인풋 좀 주세요.'],
+            ['계속 볼지는 그 인풋 보고 정할게.', '계속 볼지는 그 인풋 보고 정하려고요.']
+          ],
+          statement: [
+            ['이건 순수 취향 이슈일 수도 있어.', '이건 순수 취향 이슈일 수도 있어요.'],
+            ['다음 편에서 반등하면 리비짓할게.', '다음 편에서 반등하면 리비짓하겠습니다.']
+          ],
+          proposal: [['시간 되면 같이 한 편 돌려보자.', '시간 되시면 같이 한 편 돌려보시죠.']],
+          decline: [['이번 시즌은 드랍하는 게 맞는 것 같아.', '이번 시즌은 드랍하는 게 맞는 것 같아요.']]
+        },
+        food: {
+          question: [['선호도만 알려주면 내가 픽할게.', '선호도만 알려주시면 제가 픽하겠습니다.']],
+          proposal: [['별 의견 없으면 이걸로 확정할게.', '별 의견 없으시면 이걸로 확정하겠습니다.']],
+          statement: [['취향 이슈면 편하게 말해줘.', '취향 이슈면 편하게 말씀 주세요.']]
+        },
+        condition: {
+          statement: [['오늘은 개인 리소스 보수적으로 운영할게.', '오늘은 개인 리소스 보수적으로 운영하겠습니다.']],
+          desire: [['오늘치 캐파는 여기까지야.', '오늘치 캐파는 여기까지인 것 같아요.']]
+        },
+        social: {
+          proposal: [['캘린더 비는 슬롯만 알려줘.', '캘린더 비는 슬롯만 알려주세요.']],
+          decline: [['다음 사이클에 다시 잡자.', '다음 사이클에 다시 잡으면 좋겠습니다.']]
+        },
+        weather: {
+          statement: [['외부 일정은 변수 감안해서 보자.', '외부 일정은 변수 감안해서 보면 좋겠습니다.']]
+        },
+        home: {
+          proposal: [['오너십만 나누면 바로 시작할 수 있어.', '오너십만 나누면 바로 시작할 수 있습니다.']]
+        }
+      };
+
+      // 원문이 이미 말한 내용을 부연으로 또 붙이면 어색해진다.
+      const detailGuards = {
+        weather: /우산|우비|장화|패딩/,
+        food: /웨이팅|예약|리드타임/,
+        mobility: /버퍼|교통|막히/,
+        shopping: /기회비용|대체/,
+        home: /루틴/,
+        content: /시즌|리텐션/
+      };
+
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i += 1) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return Math.abs(h >>> 0);
+      }
+
+      function pick(arr, seed, offset = 0) {
+        return arr[(seed + offset * 17) % arr.length];
+      }
+
+      function detectPolite(text) {
+        return /(요[.?!\s]*$|요[.?!]|니다|세요|십시오|까요|합니다|드릴게요|주세요)/.test(text);
+      }
+
+      function detectDomain(text) {
+        const hasFoodAction = /(먹|마시|식사|메뉴|주문|배고파|목말라)/.test(text);
+        const hasFoodItem = /(밥|고기|소고기|돼지고기|삼겹살|갈비|치킨|피자|햄버거|국밥|라면|떡볶이|초밥|파스타|샐러드|족발|보쌈|곱창|커피|술|맥주|소주|와인|디저트|카페)/.test(text);
+        if (hasFoodAction || hasFoodItem) return 'food';
+        const outing = /(보러|하러|가자|갈까|갈래|가고|다녀|만나)/.test(text);
+        if (/(영화|공연|콘서트|전시|운동|헬스|산책|등산|여행|놀자|데이트|취미)/.test(text) && outing) return 'leisure';
+        if (/(드라마|예능|유튜브|넷플릭스|시즌|에피소드|웹툰|방송|콘텐츠|정주행|영화|게임|유행|트렌드|재미|봤어|봤어요|보셨|보고 있|시청)/.test(text)) return 'content';
+        if (/(영화|드라마|유튜브|넷플릭스|게임|공연|콘서트|전시|노래|운동|헬스|산책|등산|여행|놀자|데이트|취미)/.test(text)) return 'leisure';
+        if (/(사자|살까|살래|사고 싶|구매|쇼핑|가격|비싸|싸다|옷|신발|가방|폰|휴대폰|노트북|선물|화장품)/.test(text)) return 'shopping';
+        if (/(청소|빨래|설거지|요리|쓰레기|장보기|집안일|고장|수리)/.test(text)) return 'home';
+        if (/(비가|비\s*[오온올와왔]|우산|눈이|눈\s*[오온올]|덥|더워|추워|춥|날씨|미세먼지|황사|장마|폭염|한파|습하|맑)/.test(text)) return 'weather';
+        if (/(피곤|힘들|졸려|기분|행복|짜증|화나|우울|걱정|긴장|아파|바빠)/.test(text)) return 'condition';
+        if (/(가자|갈까|갈래|가고|오자|올까|출발|도착|버스|지하철|택시|운전|동선|강남|판교|서울|집에|회사에)/.test(text)) return 'mobility';
+        if (/(만날|만나|약속|모임|친구|가족|엄마|아빠|형|누나|언니|오빠|동료|같이|함께)/.test(text)) return 'social';
+        if (/(업무|일정|마감|배포|보고|자료|회의|미팅|프로젝트|팀|광고|마케팅|개발|디자인|데이터|성과|검토|피드백|요청|고객|계약|매출|캠페인|기획|회사|출근|퇴근)/.test(text)) return 'work';
+        return 'general';
+      }
+
+      function detectIntent(text) {
+        if (/(미안|죄송|사과)/.test(text)) return 'apology';
+        if (/(고마워|고맙|감사|덕분)/.test(text)) return 'thanks';
+        if (/(축하|잘했|멋지|최고|대단)/.test(text)) return 'praise';
+        if (/(싫어|안 할래|안갈래|안 갈래|못 가|어려울 것|힘들 것|안 돼)/.test(text)) return 'decline';
+        if (/(할까|먹을까|갈까|볼까|마실까|살까|만날까|어때|할래|먹을래|갈래|볼래|가자|하자|먹자|보자|만나자|놀자|쉬자)/.test(text)) return 'proposal';
+        if (/(해주세요|해줘|보내|만들어|바꿔|정리해|확인해|알려|부탁|가져와|사다 줘|사줘)/.test(text)) return 'request';
+        if (/(확인해볼게|확인할게|알아볼게|공유할게|정리할게|보낼게|드릴게|할게요|해볼게요|생각해볼게)/.test(text)) return 'commit';
+        if (/(하고 싶|먹고 싶|가고 싶|보고 싶|사고 싶|쉬고 싶)/.test(text)) return 'desire';
+        if (/(해야 해|해야돼|해야 돼|필요해|가야 해|먹어야|사야 해)/.test(text)) return 'need';
+        if (/(언제|어디|누구|무엇|뭐|왜|어떻게|몇 시|몇시|얼마|맞아|괜찮아|가능해|되나요|인가요|까요|\?)/.test(text)) return 'question';
+        return 'statement';
+      }
+
+      function escapeRe(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      // 원문 문장 구조는 그대로 두고 단어만 한 번씩 치환한다(치환 결과가 다시 치환되지 않음).
+      function applyLexicon(text, level, seed) {
+        const active = lexicon
+          .filter((entry) => entry.lv <= level)
+          .sort((a, b) => b.p.length - a.p.length);
+        if (!active.length) return text;
+
+        const map = new Map(active.map((entry) => [entry.p, entry]));
+        let re;
+        try {
+          re = new RegExp(active.map((entry) => entry.x || escapeRe(entry.p)).join('|'), 'g');
+        } catch (error) {
+          re = new RegExp(active.map((entry) => escapeRe(entry.p)).join('|'), 'g');
+        }
+
+        let count = 0;
+        return text.replace(re, (matched) => {
+          const entry = map.get(matched);
+          if (!entry) return matched;
+          count += 1;
+          return pick(entry.to, seed, count * 3);
+        });
+      }
+
+      function tone(pair, polite) {
+        return polite ? pair[1] : pair[0];
+      }
+
+      function transform(input) {
+        const level = currentLevel;
+        const seed = hashString(`${input}-${level}-${rerollSeed}`);
+        const polite = detectPolite(input);
+        const key = polite ? 'polite' : 'casual';
+        const domain = detectDomain(input);
+        const intent = detectIntent(input);
+
+        const sentences = input
+          .split(/(?<=[.!?。])\s+|\n+/)
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .slice(0, 8);
+
+        const body = sentences
+          .map((part, index) => applyLexicon(part, level, seed + index * 11))
+          .join(' ');
+
+        let head = '';
+        if (level >= 3) head += `${pick(openers[key], seed, 1)} `;
+        if (level >= 5) head += `${pick(hedges[key], seed, 2)}, `;
+
+        let opening = (head + body).trim();
+        if (!/[.!?…~ㅋㅎ]$/.test(opening)) opening += '.';
+        const lines = [opening];
+        // 주제를 특정하지 못했으면 일반 부연을 억지로 붙이지 않는다.
+        // 원문이 짧으면 부연까지 붙일 이유가 없다. 주제 불명확할 때도 생략.
+        const wantsDetail = level >= 5 || (level >= 4 && body.length >= 22);
+        if (wantsDetail && domain !== 'general' && details[domain]) {
+          const guard = detailGuards[domain];
+          if (!guard || !guard.test(body)) lines.push(tone(details[domain], polite));
+        }
+        if (level >= 2) {
+          const bank = (domainClosers[domain] && domainClosers[domain][intent]) || closers[intent] || closers.statement;
+          lines.push(tone(pick(bank, seed, 3), polite));
+        }
+        if (level >= 5) lines.push(tone(execs[domain] || execs.general, polite));
+
+        return lines.join(' ');
+      }
+
+      function renderTags(text) {
+        const found = Object.keys(glossary).filter((term) => text.includes(term)).slice(0, 8);
+        wordTags.innerHTML = '';
+        found.forEach((term) => {
+          const button = document.createElement('button');
+          button.className = 'word-tag';
+          button.textContent = term;
+          button.addEventListener('click', () => showToast(`${term}: ${glossary[term]}`));
+          wordTags.appendChild(button);
+        });
+        wordTags.style.display = found.length ? 'flex' : 'none';
+      }
+
+      function generate(scroll = true) {
+        const input = sourceText.value.trim();
+        if (!input) {
+          showToast('변환할 문장을 입력해주세요');
+          sourceText.focus();
+          return;
+        }
+
+        currentPlain = input;
+        currentResult = transform(input);
+        resultText.textContent = currentResult;
+        $('#levelPill').textContent = levelNames[currentLevel];
+        renderTags(currentResult);
+        resultCard.classList.add('show');
+
+        if (scroll) {
+          setTimeout(() => resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' }), 70);
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      async function copyText(text, message) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (error) {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        showToast(message);
+      }
+
+      sourceText.addEventListener('input', () => {
+        $('#charCount').textContent = sourceText.value.length;
+      });
+
+      document.querySelectorAll('.example').forEach((button) => {
+        button.addEventListener('click', () => {
+          sourceText.value = button.dataset.example;
+          sourceText.dispatchEvent(new Event('input'));
+          sourceText.focus();
+        });
+      });
+
+      $('#generateBtn').addEventListener('click', () => {
+        currentLevel = 4;
+        rerollSeed = 0;
+        generate(true);
+      });
+
+      $('#rerollBtn').addEventListener('click', () => {
+        rerollSeed += 1;
+        generate(false);
+      });
+
+      $('#easierBtn').addEventListener('click', () => {
+        if (!currentPlain) return;
+        currentLevel = Math.max(1, currentLevel - 1);
+        rerollSeed += 1;
+        generate(false);
+        showToast(levelNames[currentLevel]);
+      });
+
+      $('#harderBtn').addEventListener('click', () => {
+        if (!currentPlain) return;
+        currentLevel = Math.min(5, currentLevel + 1);
+        rerollSeed += 1;
+        generate(false);
+        showToast(levelNames[currentLevel]);
+      });
+
+      $('#copyBtn').addEventListener('click', () => {
+        if (currentResult) copyText(currentResult, '판교어를 복사했습니다');
+      });
+
+      $('#plainBtn').addEventListener('click', () => {
+        if (currentPlain) copyText(currentPlain, '원문을 복사했습니다');
+      });
+
+      $('#clearBtn').addEventListener('click', () => {
+        sourceText.value = '';
+        sourceText.dispatchEvent(new Event('input'));
+        resultCard.classList.remove('show');
+        sourceText.focus();
+      });
+
+      $('#pasteBtn').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          sourceText.value = text.slice(0, 500);
+          sourceText.dispatchEvent(new Event('input'));
+        } catch (error) {
+          showToast('브라우저의 붙여넣기 권한을 허용해주세요');
+        }
+      });
+
+      const guideModal = $('#guideModal');
+      $('#guideBtn').addEventListener('click', () => guideModal.classList.add('show'));
+      $('#closeGuide').addEventListener('click', () => guideModal.classList.remove('show'));
+      guideModal.addEventListener('click', (event) => {
+        if (event.target === guideModal) guideModal.classList.remove('show');
+      });
+    })();
+  </script>
+</body>
+</html>
